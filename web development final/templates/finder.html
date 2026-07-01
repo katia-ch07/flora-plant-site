@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5 py-2">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold serif-heading mb-3">Plant Finder Quiz</h1>
+        <p class="text-muted mx-auto" style="max-width: 500px;">
+            Answer two quick lifestyle questions to discover your ideal environmental houseplant match.
+        </p>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="p-4 custom-card shadow-sm" style="border: 1px solid #EAE6DF !important;">
+                <form action="{{ url_for('finder') }}" method="POST">
+                    
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider">1. What is the lighting like in your room?</label>
+                        <select name="light" class="form-select rounded-pill px-3 py-2" required>
+                            <option value="" disabled selected>Choose a light condition...</option>
+                            <option value="bright">☀️ Bright, direct windows</option>
+                            <option value="medium">⛅ Medium, filtered indirect light</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider">2. What is your plant care experience level?</label>
+                        <select name="care_level" class="form-select rounded-pill px-3 py-2" required>
+                            <option value="" disabled selected>Choose a commitment level...</option>
+                            <option value="easy">🟢 Easy (Forgetful waterer)</option>
+                            <option value="moderate">🟡 Moderate (Can maintain a routine)</option>
+                            <option value="expert">🔴 Expert (Loves a delicate challenge)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-forest w-100 rounded-pill justify-content-center py-2">Find My Match &rarr;</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% if filtered %}
+    <div class="mt-5" style="border-top: 1px solid #EAE6DF; padding-top: 3rem;">
+        <h3 class="fw-bold serif-heading text-center mb-4">Your Curated Matches</h3>
+        
+        {% if plants %}
+            <div class="row g-4 justify-content-center">
+                {% for plant in plants %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="custom-card h-100 d-flex flex-column" style="border: 1px solid #EAE6DF !important;">
+                        <div style="height: 200px; overflow: hidden;">
+                            <img src="{{ url_for('static', filename='images/' ~ plant.image) }}" alt="{{ plant.name }}" class="w-100 h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="fw-bold serif-heading mb-2">{{ plant.name }}</h4>
+                            <p class="text-muted small mb-4 flex-grow-1">{{ plant.description }}</p>
+                            
+                            <form action="{{ url_for('add_favorite', plant_id=plant.id) }}" method="POST" class="mt-auto">
+                                <button type="submit" class="btn btn-outline-forest w-100 rounded-pill justify-content-center">💚 Save to Collection</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <p class="text-muted mb-0">No perfect matches found for that exact combo. Try adjusting your selections!</p>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,107 @@
+/* (W3schools, 2019)*/
+
+/* Core Design Set up */
+html, body {
+    background-color: #f9f8f3 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2c3531;
+    margin: 0;
+    padding: 0;
+}
+
+/* Master Heading Styles */
+.serif-heading {
+    font-family: 'Playfair Display', serif;
+    color: #1b3b22;
+}
+
+.text-accent {
+    color: #e07a5f !important; /* Terracotta highlight */
+}
+
+/* Elegant Floating Navbar Layout */
+.navbar-custom {
+    background-color: #f9f8f3;
+    padding: 1.2rem 0;
+}
+
+.navbar-custom .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    color: #1b3b22 !important;
+    font-size: 1.4rem;
+}
+
+.navbar-custom .nav-link {
+    color: #2c3531 !important;
+    font-weight: 500;
+    margin-right: 1rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #4f6f52 !important;
+}
+
+/* Balanced Interactive Buttons */
+.btn-forest {
+    background-color: #1b3b22 !important;
+    color: #ffffff !important;
+    border-radius: 50px !important;
+    padding: 0.55rem 1.6rem !important;
+    font-weight: 500;
+    border: none !important;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-forest:hover {
+    background-color: #264e30 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(27, 59, 34, 0.15);
+}
+
+.btn-outline-forest {
+    background-color: transparent !important;
+    color: #1b3b22 !important;
+    border: 1px solid #1b3b22 !important;
+    border-radius: 50px !important;
+    padding: 0.55rem 1.6rem !important;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-outline-forest:hover {
+    background-color: #1b3b22 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+/* Premium Rounded Cards */
+.custom-card {
+    background-color: #ffffff;
+    border: none !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02) !important;
+    transition: transform 0.2s ease;
+}
+
+/* Perfecting Hero Image Frame Size */
+.hero-card-frame {
+    max-width: 440px; /* Gently scales down the entire frame */
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.hero-img {
+    border-radius: 18px;
+    object-fit: cover;
+    width: 100%;
+    height: 290px; /* Slightly lower height for cleaner row alignment */
+}

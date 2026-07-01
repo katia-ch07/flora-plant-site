@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5 py-2">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold serif-heading mb-3">Indoor Plant Guide</h1>
+        <p class="text-muted mx-auto" style="max-width: 500px; line-height: 1.6;">
+            Explore our curated selection of houseplants with simple care levels and environmental needs.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        {% for plant in plants %}
+        <div class="col-md-6 col-lg-4">
+            <div class="custom-card h-100 d-flex flex-column" style="border: 1px solid #EAE6DF !important;">
+                
+                <div style="height: 220px; overflow: hidden;">
+                    <img src="{{ url_for('static', filename='images/' ~ plant.image) }}" 
+                         alt="{{ plant.name }}" 
+                         class="w-100 h-100" 
+                         style="object-fit: cover;">
+                </div>
+
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                    <h4 class="fw-bold serif-heading mb-2">{{ plant.name }}</h4>
+                    
+                    <div class="d-flex gap-2 mb-3">
+                        <span class="badge bg-light text-dark rounded-pill px-3 py-1b border" style="font-size: 0.75rem; font-weight: 500;">
+                            ☀️ {{ plant.light | title }} Light
+                        </span>
+                        <span class="badge bg-light text-dark rounded-pill px-3 py-1b border" style="font-size: 0.75rem; font-weight: 500;">
+                            🌱 {{ plant.care_level | title }} Care
+                        </span>
+                    </div>
+
+                    <p class="text-muted small mb-4 flex-grow-1" style="line-height: 1.6;">
+                        {{ plant.description }}
+                    </p>
+
+                    <form action="{{ url_for('add_favorite', plant_id=plant.id) }}" method="POST" class="mt-auto">
+                        <button type="submit" class="btn btn-outline-forest w-100 rounded-pill justify-content-center">
+                            💚 Add to Favorites
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

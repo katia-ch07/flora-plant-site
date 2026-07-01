@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="container my-5 py-2">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <h6 class="text-uppercase text-muted small mb-3" style="letter-spacing: 1.5px; font-weight: 600;">A Modern Plant Companion</h6>
+            <h1 class="display-5 fw-bold lh-sm mb-4 serif-heading">
+                Find the plant that <br><span class="text-accent">actually</span> fits your life.
+            </h1>
+            <p class="text-muted mb-4 fs-6" style="max-width: 470px; line-height: 1.7;">
+                Browse a curated guide of beginner-friendly houseplants, take a 30-second quiz to discover your match, and save favorites to your private garden.
+            </p>
+            
+            <div class="d-flex gap-3 align-items-center mb-4">
+                <a href="{{ url_for('finder') }}" class="btn btn-forest px-4">Find my plant &rarr;</a>
+                <a href="{{ url_for('plants') }}" class="btn btn-outline-forest px-4">Browse the guide</a>
+            </div>
+
+            <p class="small text-muted">
+                Already growing? 
+                {% if session.get('user_id') %}
+                    You are logged in as <strong>{{ session.get('username') }}</strong>.
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="text-dark fw-bold text-decoration-underline">Log in</a> or <a href="{{ url_for('register') }}" class="text-dark fw-bold text-decoration-underline">create an account</a>.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="col-lg-6 text-center">
+            <div class="hero-card-frame">
+                <img src="{{ url_for('static', filename='images/hero-plant.jpg') }}" alt="Monstera Deliciosa Hero Layout" class="img-fluid hero-img mb-2">
+                <div class="d-flex align-items-center justify-content-start p-2 text-start rounded-3 mx-1 mt-2" style="background-color: #faf9f6;">
+                    <span class="fs-4 me-2">🌿</span>
+                    <div>
+                        <h6 class="mb-0 fw-bold small serif-heading" style="font-size: 0.85rem;">Beginner approved</h6>
+                        <p class="text-muted mb-0" style="font-size: 0.75rem;">Curated picks that survive real life.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5 py-5" style="border-top: 1px solid #eae6df;">
+    <h6 class="text-uppercase text-center text-muted small mb-5" style="letter-spacing: 2px; font-weight: 600;">How It Works</h6>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="p-4 custom-card h-100">
+                <div class="d-flex align-items-center justify-content-center mb-4" style="width: 44px; height: 44px; background-color: #1b3b22; color: white; border-radius: 50%;">
+                    📖
+                </div>
+                <h5 class="fw-bold mb-2 serif-heading">Browse the guide</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">Read short, plain-English care notes on beautiful, hand-picked indoor varieties.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 custom-card h-100">
+                <div class="d-flex align-items-center justify-content-center mb-4" style="width: 44px; height: 44px; background-color: #1b3b22; color: white; border-radius: 50%;">
+                    🔍
+                </div>
+                <h5 class="fw-bold mb-2 serif-heading">Take the finder quiz</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">Answer three quick lifestyle questions to get a personalized environmental match.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 custom-card h-100">
+                <div class="d-flex align-items-center justify-content-center mb-4" style="width: 44px; height: 44px; background-color: #1b3b22; color: white; border-radius: 50%;">
+                    💚
+                </div>
+                <h5 class="fw-bold mb-2 serif-heading">Save favorites</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">Build a private, beautiful digital greenhouse collection that grows over time with you.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

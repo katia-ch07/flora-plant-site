@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5 py-2">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold serif-heading mb-3">Your Digital Greenhouse</h1>
+        <p class="text-muted mx-auto" style="max-width: 500px;">
+            A beautiful personal archive of indoor plants you are tracking for your home collection.
+        </p>
+    </div>
+
+    {% if favorites %}
+        <div class="row g-4">
+            {% for fav in favorites %}
+            <div class="col-md-6 col-lg-4">
+                <div class="custom-card h-100 d-flex flex-column" style="border: 1px solid #EAE6DF !important;">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/' ~ fav.plant.image) }}" alt="{{ fav.plant.name }}" class="w-100 h-100" style="object-fit: cover;">
+                    </div>
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <h4 class="fw-bold serif-heading mb-2">{{ fav.plant.name }}</h4>
+                        <p class="text-muted small mb-0">{{ fav.plant.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="row justify-content-center py-5">
+            <div class="col-md-5 text-center p-5 custom-card" style="border: 1px solid #EAE6DF !important;">
+                <span class="display-3 mb-3 d-block">🏡</span>
+                <h4 class="fw-bold serif-heading mb-2">Greenhouse is Empty</h4>
+                <p class="text-muted small mb-4">You haven't added any houseplant profiles to your collection yet.</p>
+                <a href="{{ url_for('plants') }}" class="btn btn-forest rounded-pill px-4">Browse Plant Guide</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
